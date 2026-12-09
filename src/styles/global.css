@@ -1,21 +1,12 @@
-/*
- * Colour carries meaning here, the same way it does in the sync diagram:
- * cobalt = in flight / interactive, amber = retrying, green = synced.
- */
 :root {
   --paper: #f6f7f9;
   --surface: #ffffff;
   --ink: #151922;
   --slate: #586174;
   --rule: #dde1e8;
-  --rule-strong: #b9c0cc;
   --cobalt: #2b4bdb;
-  --amber: #a86200;
-  --green: #1c7f53;
-  --green-soft: #e3f4eb;
 
   --font: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,12 +16,8 @@
     --ink: #e8ecf4;
     --slate: #9aa4b8;
     --rule: #232d47;
-    --rule-strong: #3a4766;
     --cobalt: #93a5ff;
-    --amber: #f0a63a;
-    --green: #4cc38a;
-    --green-soft: #12322a;
-  }
+        }
 }
 
 *,
@@ -197,160 +184,6 @@ a:hover {
   text-decoration-color: var(--cobalt);
 }
 
-/* Sync diagram */
-
-.sync {
-  max-width: 44rem;
-  margin: 3rem 0 0;
-}
-
-.sync-track {
-  display: flex;
-  align-items: center;
-}
-
-.node {
-  padding: 0.5rem 0.85rem;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 6px;
-  background: var(--surface);
-  font-size: 0.95rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    border-color 300ms ease,
-    color 300ms ease,
-    background-color 300ms ease;
-}
-
-.wire {
-  position: relative;
-  flex: 1;
-  min-width: 1.5rem;
-  height: 2px;
-  background: var(--rule-strong);
-  transition: background-color 300ms ease;
-}
-
-.event {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--cobalt);
-  opacity: 0;
-  transform: translate(-50%, -50%);
-}
-
-@keyframes travel {
-  from {
-    left: 0;
-    opacity: 1;
-  }
-  to {
-    left: 100%;
-    opacity: 1;
-  }
-}
-
-.sync[data-step='1'] .w1 .event,
-.sync[data-step='2'] .w2 .event,
-.sync[data-step='4'] .w2 .event {
-  animation: travel 900ms ease-in-out forwards;
-}
-
-.sync[data-step='1'] [data-node='hr'],
-.sync[data-step='2'] [data-node='sync'],
-.sync[data-step='4'] [data-node='sync'] {
-  border-color: var(--cobalt);
-}
-
-.sync[data-step='3'] .w2 .event {
-  left: 100%;
-  opacity: 1;
-  background: var(--amber);
-}
-
-.sync[data-step='3'] [data-node='payroll'] {
-  border-color: var(--amber);
-  color: var(--amber);
-}
-
-.sync[data-step='5'] .wire {
-  background: var(--green);
-}
-
-.sync[data-step='5'] .node {
-  border-color: var(--green);
-}
-
-.sync[data-step='5'] [data-node='payroll'] {
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.sync figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.25rem;
-}
-
-/* Real log output, so it gets a monospace face. */
-.sync-log {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--slate);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
-
-.sync-log [data-at='3'] {
-  color: var(--amber);
-}
-
-.sync-log [data-at='5'] {
-  color: var(--green);
-  font-weight: 600;
-}
-
-.is-live .sync-log li:not(.shown) {
-  visibility: hidden;
-}
-
-.replay {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--slate);
-  font: inherit;
-  font-size: 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.replay:hover {
-  color: var(--ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sync .event {
-    animation: none !important;
-  }
-
-  .node,
-  .wire {
-    transition: none;
-  }
-}
-
 /* Sections: title in a left column, content on the right */
 
 .block {
@@ -498,10 +331,5 @@ a:hover {
   .skills div {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .node {
-    padding: 0.4rem 0.6rem;
-    font-size: 0.85rem;
   }
 }

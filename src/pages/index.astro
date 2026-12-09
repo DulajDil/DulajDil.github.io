@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import SyncDiagram from '../components/SyncDiagram.astro';
 import { about, profile, projects, skills } from '../data/site';
 ---
 
@@ -19,7 +18,6 @@ import { about, profile, projects, skills } from '../data/site';
     <section class="hero wrap" aria-labelledby="hero-title">
       <h1 id="hero-title">{profile.name}</h1>
       <p class="lead">{profile.intro}</p>
-      <SyncDiagram />
       <p class="actions">
         <a class="button" href="#projects">See my projects</a>
         <a class="text-link" href={profile.links.linkedin}>LinkedIn</a>

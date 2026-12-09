@@ -5,7 +5,7 @@ export const profile = {
   role: 'Full-stack software engineer',
   location: 'Brisbane, Australia',
   intro:
-    'I build the integrations that keep HR and payroll systems in sync, and the React and Vue apps people use to run them.',
+    'I build web apps and the systems behind them, from React front ends to Node.js APIs and serverless backends on AWS.',
   links: {
     github: 'https://github.com/DulajDil',
     linkedin: 'https://www.linkedin.com/in/dulajappuhamy/',
@@ -14,7 +14,7 @@ export const profile = {
 };
 
 export const about = [
-  'Most of my work is a serverless integration platform on AWS. Every sync is event-driven: when something changes in one system, the change flows to the others, and a step that fails retries on its own. I also build the React and Vue dashboards that teams use to watch and manage those syncs.',
+  'I work across the whole stack: React and Vue on the front end, TypeScript and Node.js APIs on the back end, and AWS serverless underneath. At work that includes integrations between HR and payroll systems, and the dashboards teams use to run them.',
   'Outside work I build my own AWS projects, contribute to open source, and stream games on YouTube.',
 ];
 
