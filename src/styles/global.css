@@ -59,6 +59,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--cobalt) 25%, transparent);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 a {
   color: var(--cobalt);
   text-decoration-thickness: 1px;
@@ -108,7 +123,7 @@ a:hover {
 .site-header {
   display: flex;
   justify-content: flex-end;
-  padding-block: 1.5rem;
+  padding-block: 0.9rem;
 }
 
 .site-header ul,
@@ -121,6 +136,8 @@ a:hover {
 }
 
 .site-header a {
+  display: inline-block;
+  padding-block: 0.6rem;
   color: var(--slate);
   text-decoration: none;
   font-size: 1rem;
@@ -138,11 +155,11 @@ a:hover {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(3.5rem, 12.5vw, 9.5rem);
+  font-size: clamp(3.25rem, 10vw, 6rem);
   font-stretch: 62%;
   font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.01em;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
 }
 
 .lead {
@@ -368,7 +385,7 @@ a:hover {
 /* Projects */
 
 .project {
-  max-width: 44rem;
+  max-width: 40rem;
   padding-block: 1.75rem;
   border-top: 1px solid var(--rule);
 }
@@ -449,7 +466,8 @@ a:hover {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding-block: 2rem 3rem;
+  align-items: center;
+  padding-block: 1.5rem 3rem;
   border-top: 1px solid var(--rule);
   color: var(--slate);
   font-size: 0.95rem;
@@ -457,6 +475,16 @@ a:hover {
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer ul a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.colophon {
+  flex-basis: 100%;
+  font-size: 0.875rem;
 }
 
 /* Small screens */

@@ -2,12 +2,11 @@
 // A small animated sync: an event leaves the HR system, fails once at payroll,
 // retries and lands. Without JavaScript, or with reduced motion, it shows the
 // finished state.
+// Each line appears at the step given in `at`.
 const log = [
-  'employee.updated received from HR system',
-  'sending change to payroll',
-  'payroll timed out, retrying',
-  'retry 1 sent',
-  'synced',
+  { at: 1, text: 'employee.updated received from HR system' },
+  { at: 3, text: 'payroll timed out, retrying' },
+  { at: 5, text: 'synced on the second try' },
 ];
 ---
 
@@ -25,7 +24,7 @@ const log = [
   </div>
   <figcaption>
     <ol class="sync-log" aria-hidden="true">
-      {log.map((line, i) => <li data-at={i + 1}>{line}</li>)}
+      {log.map(({ at, text }) => <li data-at={at}>{text}</li>)}
     </ol>
     <button type="button" class="replay" hidden>Replay sync</button>
   </figcaption>
