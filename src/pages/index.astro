@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { about, profile, projects, skills } from '../data/site';
+---
+
+<Base
+  title={`${profile.name}: ${profile.role}`}
+  description={`${profile.role} in ${profile.location}. ${profile.intro}`}
+>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Sections">
+      <a class="brand" href="/">{profile.name}</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">{profile.role} · {profile.location}</p>
+      <h1 id="hero-title">Hi, I'm Dulaj.</h1>
+      <p class="lead">{profile.intro}</p>
+      <p class="actions">
+        <a class="button" href={profile.links.github}>GitHub</a>
+        <a class="button ghost" href={profile.links.linkedin}>LinkedIn</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      {about.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">What I work with</h2>
+      <dl class="skills">
+        {
+          skills.map(({ area, items }) => (
+            <div>
+              <dt>{area}</dt>
+              <dd>{items.join(' · ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>The best way to reach me is on <a href={profile.links.linkedin}>LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <ul class="footer-links">
+      <li><a href={profile.links.github}>GitHub</a></li>
+      <li><a href={profile.links.linkedin}>LinkedIn</a></li>
+      <li><a href={profile.links.youtube}>YouTube</a></li>
+    </ul>
+  </footer>
+</Base>
