@@ -1,0 +1,147 @@
+---
+// A faint dot grid behind the page. Dots near the pointer swell and turn the
+// accent colour, and the grid drifts a little slower than the page on scroll.
+// It only redraws while something is changing, and stays static when the
+// visitor has asked for reduced motion.
+---
+
+<canvas class="dot-grid" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.dot-grid');
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    const SPACING = 28; // px between dots
+    const BASE_RADIUS = 1.1;
+    const REACH = 150; // px around the pointer that reacts
+    const PARALLAX = 0.25; // grid moves at 25% of the scroll speed
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+
+    let width = 0;
+    let height = 0;
+    let ink = '';
+    let accent = '';
+    let baseAlpha = 0.16;
+    // Where the pointer is, and where the glow is (it eases towards the pointer).
+    const target = { x: -1000, y: -1000, strength: 0 };
+    const glow = { x: -1000, y: -1000, strength: 0 };
+    let frame = 0;
+
+    const readColours = () => {
+      const styles = getComputedStyle(document.documentElement);
+      ink = styles.getPropertyValue('--ink').trim();
+      accent = styles.getPropertyValue('--cobalt').trim();
+      baseAlpha = darkMode.matches ? 0.2 : 0.16;
+    };
+
+    const resize = () => {
+      const ratio = window.devicePixelRatio || 1;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const offset = reduceMotion.matches ? 0 : (window.scrollY * PARALLAX) % SPACING;
+
+      for (let y = -offset; y < height + SPACING; y += SPACING) {
+        for (let x = SPACING / 2; x < width; x += SPACING) {
+          const dx = x - glow.x;
+          const dy = y - glow.y;
+          const distance = Math.hypot(dx, dy);
+          const t = distance < REACH ? (1 - distance / REACH) ** 2 * glow.strength : 0;
+
+          // Dots near the pointer are pushed outwards a little, like a lens.
+          const push = t * 6;
+          const px = distance ? x + (dx / distance) * push : x;
+          const py = distance ? y + (dy / distance) * push : y;
+
+          ctx.globalAlpha = baseAlpha;
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(px, py, BASE_RADIUS, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (t > 0.01) {
+            ctx.globalAlpha = Math.min(1, t * 1.1);
+            ctx.fillStyle = accent;
+            ctx.beginPath();
+            ctx.arc(px, py, BASE_RADIUS + t * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    // Ease the glow towards the pointer; keep animating only until it settles.
+    const tick = () => {
+      frame = 0;
+      glow.x += (target.x - glow.x) * 0.18;
+      glow.y += (target.y - glow.y) * 0.18;
+      glow.strength += (target.strength - glow.strength) * 0.12;
+      draw();
+
+      const settled =
+        Math.abs(target.x - glow.x) < 0.5 &&
+        Math.abs(target.y - glow.y) < 0.5 &&
+        Math.abs(target.strength - glow.strength) < 0.01;
+      if (!settled) frame = requestAnimationFrame(tick);
+    };
+
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
+      if (glow.strength < 0.01) {
+        // Start the glow where the pointer enters instead of sliding in from far away.
+        glow.x = event.clientX;
+        glow.y = event.clientY;
+      }
+      target.x = event.clientX;
+      target.y = event.clientY;
+      target.strength = 1;
+      request();
+    };
+
+    const onPointerLeave = () => {
+      target.strength = 0;
+      request();
+    };
+
+    readColours();
+    resize();
+    draw();
+
+    window.addEventListener('resize', () => {
+      resize();
+      request();
+    });
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    darkMode.addEventListener('change', () => {
+      readColours();
+      request();
+    });
+    reduceMotion.addEventListener('change', request);
+  }
+</script>
+
+<style>
+  .dot-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
+import DotGrid from '../components/DotGrid.astro';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <DotGrid />
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
   </body>
