@@ -28,7 +28,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Motivational Reel Pipeline',
+    name: 'Reel Autopilot',
     summary:
       'A serverless pipeline that writes, illustrates, renders, schedules and publishes short videos to Instagram and Facebook.',
     points: [
@@ -37,7 +37,7 @@ export const projects: Project[] = [
       '133 tests',
     ],
     stack: ['TypeScript', 'AWS CDK', 'Step Functions', 'Lambda', 'FFmpeg', 'Bedrock'],
-    repo: 'https://github.com/DulajDil/motivational-reel-pipeline',
+    repo: 'https://github.com/DulajDil/reel-autopilot',
   },
   {
     name: 'Skill Studio',
